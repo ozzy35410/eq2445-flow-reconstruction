@@ -1,0 +1,64 @@
+{
+  "format_version": 1,
+  "description": "Final01: full data pool, 128/256 speed pilots, 64-px deep dive",
+  "implementation_sha256": "d98ac5543cdce7b07649df74bcde92d993d7f87a7002d16932191a14324b595d",
+  "files": [
+    {
+      "path": "final01/__init__.py",
+      "sha256": "426b84bef79637b9e9e88b8bf017854c75fdd23bb9128a0ab6e06a4075d0dfcf"
+    },
+    {
+      "path": "final01/campaign.py",
+      "sha256": "b11dcb1457a43fd0c25e5bfccb244c4c218987836c885d141807dc6018fa7f04"
+    },
+    {
+      "path": "final01/collect.py",
+      "sha256": "09581632312a51c94021bfff7dd22ef71a142fc81dd3a70e0e783a2e76175ec2"
+    },
+    {
+      "path": "final01/data.py",
+      "sha256": "201929bee47b0e0cf2505312480ebda0fb9f2096362464543cdf781c4cb06736"
+    },
+    {
+      "path": "final01/evaluate.py",
+      "sha256": "7d0f3d04c37892f17ed8b9e6fc2e27b6b91a68dca1f9bf60aac9d1ac03642b42"
+    },
+    {
+      "path": "final01/model.py",
+      "sha256": "9343f187b1977ed038b3ee97926bb3e632fcfcf275a8f9db99675b0d447c85ce"
+    },
+    {
+      "path": "final01/protocol.py",
+      "sha256": "929e4aed314e39a1ef9d38de4b372fbafadb5e29f59b834e8b147b546435188e"
+    },
+    {
+      "path": "final01/report.py",
+      "sha256": "1ef054429c933c6785b3e886431c45b6bd32bf7ad6a4016b42ac8278d19cb631"
+    },
+    {
+      "path": "final01/runtime.py",
+      "sha256": "4ab9c3fc9f4d02e0ecaa79f2335e10d6e004d46d97ee31e7907b4d8d009686d7"
+    },
+    {
+      "path": "final01/train.py",
+      "sha256": "c729852ecb1006aca8d24b579ab7887a1425710fc9cd81cc4b5e45c46d8e8717"
+    },
+    {
+      "path": "scripts/build_final01_update.py",
+      "sha256": "98d58cf77ed7208473bc43309dbf6f00b620d1739c6811a2a4cbd31cd0e2292c"
+    },
+    {
+      "path": "scripts/run_final01.sh",
+      "sha256": "3e603a8cfccf0e0301530557e212af8815ae2a4a89e4fac0bf54c7a7db512500"
+    },
+    {
+      "path": "scripts/start_final01.sh",
+      "sha256": "ef012a127f6f0f8382603065cabdb15bc3729476798f403427589d140d204e28"
+    },
+    {
+      "path": "tests/test_final01.py",
+      "sha256": "d9cce3d9dee613860528d411962fb13b6d1236388eb5049e20fdf55edf671209"
+    }
+  ],
+  "additive": true
+}

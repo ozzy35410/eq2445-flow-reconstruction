@@ -1,0 +1,18 @@
+{
+  "data_root": "data/smoke/images",
+  "manifest": "data/smoke/splits.json",
+  "image_size": 64,
+  "base_channels": 32,
+  "batch_size": 8,
+  "accumulation": 1,
+  "learning_rate": 0.0002,
+  "max_steps": 10,
+  "max_seconds": 180,
+  "checkpoint_every": 5,
+  "keep_every": 10,
+  "seed": 2445,
+  "sigma_min": 0.05,
+  "sigma_max": 0.4,
+  "device": "cuda",
+  "bf16": true
+}

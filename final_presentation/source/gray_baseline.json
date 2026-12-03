@@ -1,0 +1,6 @@
+{
+ "images": 100,
+ "mean": 0.25400644915683324,
+ "median": 0.24039323936815205,
+ "note": "MSE in [-1, 1] units; validation images, same first 100 as Recon01"
+}

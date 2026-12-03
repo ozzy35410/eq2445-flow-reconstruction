@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "description": "Final03: single frozen test-split evaluation of the Final02 models",
+  "implementation_sha256": "61f306764ee9c982aab83723ff11c011c8760a3c694c39f7a0e1416ee7979a22",
+  "files": [
+    {
+      "path": "docs/FINAL03_TEST_PROTOCOL.md",
+      "sha256": "8d7fc01382c25d9f6d9adb5c55a0e188ea368b10a87c535c1251729f4c2a9472"
+    },
+    {
+      "path": "final03/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final03/campaign.py",
+      "sha256": "789512c9d14ee8583c48593c3b87ceb3d447a261b04941270509238a858713a7"
+    },
+    {
+      "path": "final03/collect.py",
+      "sha256": "98c215376a5dfa3070ffcaa2e602738555bdb542331ce977b9c8a7d0fc13a4d1"
+    },
+    {
+      "path": "final03/evaluate.py",
+      "sha256": "00740c3e3aa0844afb999b21475199d898e693d06632091b6a49dc0315e07935"
+    },
+    {
+      "path": "final03/protocol.py",
+      "sha256": "3b67296c1105a57698873bfab781486442882ab5c553df45f405a024c3b6d948"
+    },
+    {
+      "path": "scripts/build_final03_update.py",
+      "sha256": "a991752fa0ac22db4200005e34279c197465551c86b7e4786676726e745ee84c"
+    },
+    {
+      "path": "tests/test_final03.py",
+      "sha256": "d5cc931e658566908415936b0bc280a149e792e4c60eecd32fc2bb239138ee86"
+    }
+  ],
+  "additive": true
+}

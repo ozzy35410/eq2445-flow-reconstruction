@@ -1,0 +1,18 @@
+{
+  "data_root": "data/images",
+  "manifest": "data/splits.json",
+  "image_size": 64,
+  "base_channels": 32,
+  "batch_size": 8,
+  "accumulation": 4,
+  "learning_rate": 0.0002,
+  "max_steps": 100,
+  "max_seconds": 1800,
+  "checkpoint_every": 25,
+  "keep_every": 100,
+  "seed": 2445,
+  "sigma_min": 0.05,
+  "sigma_max": 0.4,
+  "device": "cuda",
+  "bf16": true
+}

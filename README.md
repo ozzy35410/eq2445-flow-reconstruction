@@ -1,7 +1,9 @@
 # EQ2445 · Image reconstruction with flow matching
 
 Code for the KTH EQ2445 project *Image Generation using Flow Matching and Original Images*
-(supervisor: Prof. Markus Flierl, autumn 2026).
+(autumn 2026).
+
+**Team:** Naicheng Jiang and Oğuzhan Oğuz · **Supervisor:** Prof. Markus Flierl
 
 We take a clean photo `x`, add Gaussian noise (`y = x + σ·η`, σ from 0 to 0.4) and ask how close
 three methods bring the output back to `x`:
@@ -40,6 +42,39 @@ loop, evaluation and experiment controllers are our own code.
 
 The test split was scored once, with a protocol frozen beforehand on validation data:
 [docs/FINAL03_TEST_PROTOCOL.md](docs/FINAL03_TEST_PROTOCOL.md).
+
+## Results
+
+The result archives are attached to the release
+[final-results](https://github.com/ozzy35410/eq2445-flow-reconstruction/releases/tag/final-results):
+
+| File | Contents | Split |
+|---|---|---|
+| `final01_results.zip` | Final01: G1 timing pilots, Euler deep dive, noise-free ceilings, field error | validation |
+| `final02_results.zip` | Final02: training logs and validation grids of the final models | validation |
+| `final03_results.zip` | Final03: the one-time test evaluation | test |
+| `recon01_results.zip` | Perfect-reconstruction experiment | validation |
+| `SHA256SUMS` | Checksums of the four archives | |
+
+They hold the numbers only: per-image metrics (`per_image.csv`), summaries, configs, data manifests,
+training logs and console logs. The example images (PNG) and the FM code arrays (NPZ) were removed because
+they show Imagenette photos; `bundle_manifest.json` still lists them.
+
+To run the analysis scripts, put the archives in `server_files/` at the repository root:
+
+```bash
+mkdir -p server_files && cd server_files
+# download the four zips and SHA256SUMS from the release into this folder, then:
+sha256sum -c SHA256SUMS
+for s in final01 final02 final03; do unzip -q ${s}_results.zip -d ${s}_results; done
+cd ..   # recon01_results.zip is read as a zip file; leave it as it is
+python docs/research_assets/final03/test_table.py      # test table
+python docs/research_assets/final03/contrasts.py       # pre-registered contrasts
+python meeting_1124/source/slide_numbers.py            # numbers used on the slides
+```
+
+`final_presentation/source/final_numbers.py` also reads the results of the separately trained 256 px model,
+which are not published here.
 
 ## Repository layout
 
@@ -131,7 +166,7 @@ Notes:
 ### Analysis and slides
 
 The scripts in `docs/research_assets/final0?/`, `final_presentation/source/` and `meeting_1124/source/`
-read the result archives from a local `server_files/` folder (not in this repository) and write tables,
+read the result archives from a local `server_files/` folder (see [Results](#results)) and write tables,
 figures and slides. The deck builder needs `python-pptx`:
 
 ```bash
@@ -143,7 +178,8 @@ python final_presentation/source/build_final.py EQ2445_Final.pptx
 
 ## Not included
 
-Datasets, model checkpoints, result archives, slide files with photos, and our internal working notes.
+Datasets, model checkpoints, example images, slide files with photos, and our internal working notes.
+The result archives are in the release, not in the git history.
 See [THIRD_PARTY.md](THIRD_PARTY.md) for the libraries, metrics and dataset we use.
 
 ## AI assistance

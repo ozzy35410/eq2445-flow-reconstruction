@@ -1,0 +1,37 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+
+# Data, runs and results (never committed)
+data/
+runs/
+results/
+server_files/
+exports/
+artifacts/
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+recon01/assets/
+
+# Slide outputs and files that contain dataset photos
+*.pdf
+*.pptx
+*.mp4
+*.npz
+final_presentation/assets/
+final_presentation/animations/
+
+# Local settings and secrets
+configs/*.local.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key

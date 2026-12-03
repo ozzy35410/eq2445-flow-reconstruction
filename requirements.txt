@@ -1,0 +1,12 @@
+# Install a matching torch/torchvision pair for the cluster driver first.
+# Freeze the resolved environment before the first research experiment.
+torch>=2.1
+torchvision>=0.16
+flow_matching==1.0.10
+numpy>=1.24,<3
+Pillow>=9
+dists-pytorch==0.1
+lpips==0.1.4
+matplotlib>=3.5
+packaging>=20
+

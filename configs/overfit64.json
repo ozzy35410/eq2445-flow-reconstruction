@@ -1,0 +1,18 @@
+{
+  "data_root": "data/images",
+  "manifest": "data/overfit_splits.json",
+  "image_size": 64,
+  "base_channels": 32,
+  "batch_size": 4,
+  "accumulation": 1,
+  "learning_rate": 0.0002,
+  "max_steps": 500,
+  "max_seconds": 1800,
+  "checkpoint_every": 50,
+  "keep_every": 500,
+  "seed": 2445,
+  "sigma_min": 0.2,
+  "sigma_max": 0.2,
+  "device": "cuda",
+  "bf16": true
+}

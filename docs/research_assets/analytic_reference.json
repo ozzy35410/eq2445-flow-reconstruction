@@ -1,0 +1,91 @@
+{
+  "kind": "analytic_math_check_not_trained_image_results",
+  "ode": "u\u2032=-u, u(0)=1",
+  "results": [
+    {
+      "method": "euler",
+      "steps": 4,
+      "nfe": 4,
+      "absolute_error": 0.051473191171442334
+    },
+    {
+      "method": "euler",
+      "steps": 8,
+      "nfe": 8,
+      "absolute_error": 0.024270525365625684
+    },
+    {
+      "method": "euler",
+      "steps": 16,
+      "nfe": 16,
+      "absolute_error": 0.01180531071964952
+    },
+    {
+      "method": "euler",
+      "steps": 32,
+      "nfe": 32,
+      "absolute_error": 0.005824151915125697
+    },
+    {
+      "method": "euler",
+      "steps": 64,
+      "nfe": 64,
+      "absolute_error": 0.002892916927534961
+    },
+    {
+      "method": "euler",
+      "steps": 100,
+      "nfe": 100,
+      "absolute_error": 0.0018470998982127451
+    },
+    {
+      "method": "euler",
+      "steps": 200,
+      "nfe": 200,
+      "absolute_error": 0.0009216194452749682
+    },
+    {
+      "method": "midpoint",
+      "steps": 4,
+      "nfe": 8,
+      "absolute_error": 0.004649588674749072
+    },
+    {
+      "method": "midpoint",
+      "steps": 8,
+      "nfe": 16,
+      "absolute_error": 0.0010538029092779233
+    },
+    {
+      "method": "midpoint",
+      "steps": 16,
+      "nfe": 32,
+      "absolute_error": 0.0002510975451020525
+    },
+    {
+      "method": "midpoint",
+      "steps": 32,
+      "nfe": 64,
+      "absolute_error": 6.130220242739348e-05
+    },
+    {
+      "method": "midpoint",
+      "steps": 64,
+      "nfe": 128,
+      "absolute_error": 1.5145879413813734e-05
+    },
+    {
+      "method": "midpoint",
+      "steps": 100,
+      "nfe": 200,
+      "absolute_error": 6.177544749685904e-06
+    },
+    {
+      "method": "midpoint",
+      "steps": 200,
+      "nfe": 400,
+      "absolute_error": 1.5385938347267647e-06
+    }
+  ],
+  "conditional_model": "X~N(0,1), Y=X+sigma*eta; X|y~N(y/(1+sigma\u00b2),sigma\u00b2/(1+sigma\u00b2))"
+}

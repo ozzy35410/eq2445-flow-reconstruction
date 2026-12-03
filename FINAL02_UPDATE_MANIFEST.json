@@ -1,0 +1,60 @@
+{
+  "format_version": 1,
+  "description": "Final02: 128-px final models (R1-R12), 256-px models (R13-R15) and their validation evaluation",
+  "implementation_sha256": "ac1ba36d8563992b72847306f863b9acb0d6734d0fd8c70dae6e9fe8fcc6863b",
+  "files": [
+    {
+      "path": "final02/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final02/campaign.py",
+      "sha256": "2fb1c6913d90dff81000530fbea32831f95208286d93abe88e3e7e5b76e32a88"
+    },
+    {
+      "path": "final02/collect.py",
+      "sha256": "582a91d1c3ca2f9b25bbdb3d0fa0eca7936fbff82a891ee4aa122b0633b349a0"
+    },
+    {
+      "path": "final02/data.py",
+      "sha256": "ceeb2b27509b6048df4e30e0d24b16f4a74df52082b67ac342e8869fd0d41927"
+    },
+    {
+      "path": "final02/evaluate.py",
+      "sha256": "1a062934cf5a03d653b6fca3603f6a115413a263b3cd50a60756deeea38adde3"
+    },
+    {
+      "path": "final02/protocol.py",
+      "sha256": "3208c8ff4028b20c7082f7e1660a8d7efe0d049b8b4eb9bed95d514e39369539"
+    },
+    {
+      "path": "final02/report.py",
+      "sha256": "928342847bfd9bad49b6b8aca6908edc3faee296a68c5200a0dab6f56e4c60f3"
+    },
+    {
+      "path": "final02/runtime.py",
+      "sha256": "312f6c95f215a3e405c41f40dc476637596dac94f681df8470bda2687251592d"
+    },
+    {
+      "path": "final02/train.py",
+      "sha256": "4945c21620b193ea1fefe99ffceb9b838f03cc6b61074d593e57993679c6df35"
+    },
+    {
+      "path": "scripts/build_final02_update.py",
+      "sha256": "5cd63a1fb3cad8f6b5ec12ea3a3686afc413f06d78a384aff14cfc1cb2ddb70a"
+    },
+    {
+      "path": "scripts/run_final02.sh",
+      "sha256": "c59f5e869d7ed857d8d56f281d69d17b89ed54800632b3743abe2632640b97e7"
+    },
+    {
+      "path": "scripts/start_final02.sh",
+      "sha256": "2e6770d3a596a8aef7b29a29a93d4382b039eb79ff2e6b0832d84afa33da5e19"
+    },
+    {
+      "path": "tests/test_final02.py",
+      "sha256": "0a4a5b99a6da5dab040ae2223e4f6124c5b438f4daa0fcd934334a43506d783f"
+    }
+  ],
+  "additive": true
+}

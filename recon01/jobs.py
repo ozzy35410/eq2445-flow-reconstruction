@@ -201,7 +201,7 @@ def updates(job, ctx, out):
 
 
 def quantize(u, bits, low, high):
-    """Uniform quantizer used by Naicheng's D5 experiments (global range from training images)."""
+    """Uniform quantizer used by the D5 experiments (global range from training images)."""
     level = 2**bits-1
     q = torch.round((u.clamp(low, high)-low)*(level/(high-low)))*((high-low)/level)+low
     return q, ((u < low) | (u > high)).flatten(1).double().mean(1)

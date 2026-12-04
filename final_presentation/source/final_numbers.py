@@ -152,12 +152,12 @@ out['training'] = dict(images=n_train, images_per_update=per_update, updates=cfg
 # Gap of the averaged flow outputs to Direct over sigma = 0.05 ... 0.4 (test)
 out['gap_avg8'] = {k: [min(a-b for a, b in zip(sweep['direct'][1:], sweep[k][1:])), max(a-b for a, b in zip(sweep['direct'][1:], sweep[k][1:]))]
                    for k in ('m1_avg8', 'm2_avg8')}
-# Naicheng, 256 px, 30k model, midpoint 128, 200 validation images: recomputed from the raw per-image file
-NZ = zipfile.ZipFile(os.path.join(ROOT, 'server_files/EQ2445_2026-11-29_naicheng_results.zip'))
-name = 'EQ2445_2026-11-29_naicheng_results/results/repo/contributions/naicheng/2026-11-22_D5_30k_midpoint128_val200/per_image.csv'
+# Separately trained 256 px model, 30k updates, midpoint 128, 200 validation images: recomputed from the raw per-image file
+NZ = zipfile.ZipFile(os.path.join(ROOT, 'server_files/d5_256px_results.zip'))
+name = 'd5_256px_results/results/repo/experiments/2026-11-22_D5_30k_midpoint128_val200/per_image.csv'
 nr = [r for r in csv.DictReader(io.TextIOWrapper(NZ.open(name))) if r['bits'] == '4']
 by = {c: {r['image']: float(r['total_reconstruction_mse']) for r in nr if r['code'] == c} for c in ('FM_r', 'residual_x_minus_y', 'identity_x')}
-out['naicheng256_q4'] = dict(n=len(by['FM_r']), mse={c: float(np.mean(list(v.values()))) for c, v in by.items()},
+out['d5_256_q4'] = dict(n=len(by['FM_r']), mse={c: float(np.mean(list(v.values()))) for c, v in by.items()},
                              wins_vs_residual=sum(by['FM_r'][i] < by['residual_x_minus_y'][i] for i in by['FM_r']),
                              wins_vs_x=sum(by['FM_r'][i] < by['identity_x'][i] for i in by['FM_r']))
 # Method 1 vs the same images, 128 px val, random start vs own code (C) is measured on 10 PNG examples only -> not used here.
@@ -181,7 +181,7 @@ for seed in SEEDS:
     exp2['m2j_dists_e8_to_e32_seeds'].append(list(L.paired(A, B)[:3]))
 out['exp2'] = exp2
 
-# ---- Experiment 5: linear fit at full precision (idea: Naicheng); the 21 points are checkpoints of five trainings
+# ---- Experiment 5: linear fit at full precision; the 21 points are checkpoints of five trainings
 P3 = json.load(open(os.path.join(ROOT, 'meeting_1124/source/slide_numbers.json')))['d3']['points']
 lo, ps = np.array([p['loss'] for p in P3]), np.array([p['psnr'] for p in P3])
 runs = ['half' if '_b32_' in p['job'] else '2k' if '_d2k_' in p['job'] else p['job'].split('_s')[1][:4] for p in P3]
@@ -197,8 +197,8 @@ ranks = lambda v: np.array([np.mean(np.where(np.sort(v) == u)[0]) for u in v])
 out['rq3'] = dict(all=fit(lo, ps), near=fit(lo[near], ps[near]), near_limit=0.059, points=len(P3), runs=len(set(runs)),
                   spearman=float(np.corrcoef(ranks(lo), ranks(ps))[0, 1]), loss_range=[float(lo.min()), float(lo.max())])
 
-# ---- Backup: Naicheng's fixed-code decoder test (256 px, one validation image, midpoint, sigma 0.2), raw per-image files
-base = 'EQ2445_2026-11-29_naicheng_results/results/repo/contributions/naicheng/'
+# ---- Backup: fixed-code decoder test (256 px, one validation image, midpoint, sigma 0.2), raw per-image files
+base = 'd5_256px_results/results/repo/experiments/'
 off = list(csv.DictReader(io.TextIOWrapper(NZ.open(base+'2026-11-22_D5_offgrid4096_1/per_image.csv'))))
 fc = list(csv.DictReader(io.TextIOWrapper(NZ.open(base+'2026-11-22_D5_fixed_code2048_1/per_image.csv'))))
 fixed = {}
@@ -211,7 +211,7 @@ for k in ('10000', '30000'):
     # the two files share D = 1024 and 2048: they must agree
     assert all(float(f2['decoder_%d_recon_mse' % n]) == fixed[k]['to_x'][str(n)] for n in (1024, 2048))
     assert min(fixed[k]['to_x'], key=fixed[k]['to_x'].get) == '512'
-out['naicheng_fixed_code'] = fixed
+out['d5_fixed_code'] = fixed
 out['source_hashes'] = dict(recon01_zip_sha256=__import__('hashlib').sha256(open(os.path.join(ROOT, 'server_files/recon01_results.zip'), 'rb').read()).hexdigest())
 json.dump(out, open(os.path.join(HERE, 'final_numbers.json'), 'w'), indent=1)
 for k in ('sweep',):

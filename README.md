@@ -54,7 +54,7 @@ The result archives are attached to the release
 | `final02_results.zip` | Final02: training logs and validation grids of the final models | validation |
 | `final03_results.zip` | Final03: the one-time test evaluation | test |
 | `recon01_results.zip` | Perfect-reconstruction experiment | validation |
-| `EQ2445_2026-11-29_naicheng_results.zip` | Naicheng's 256 px Method 1 models and D5 code experiments (64/256 px), with their scripts and notes | validation |
+| `d5_256px_results.zip` | 256 px Method 1 models and D5 code experiments (64/256 px), with their scripts and notes | validation |
 | `SHA256SUMS` | Checksums of the archives | |
 
 They hold the numbers only: per-image metrics (`per_image.csv`), summaries, configs, data manifests,
@@ -69,7 +69,7 @@ mkdir -p server_files && cd server_files
 # download the zips and SHA256SUMS from the release into this folder, then:
 sha256sum -c SHA256SUMS
 for s in final01 final02 final03; do unzip -q ${s}_results.zip -d ${s}_results; done
-cd ..   # recon01_results.zip and the naicheng_results.zip are read as zip files; leave them as they are
+cd ..   # recon01_results.zip and d5_256px_results.zip are read as zip files; leave them as they are
 python docs/research_assets/final03/test_table.py      # test table
 python docs/research_assets/final03/contrasts.py       # pre-registered contrasts
 python meeting_1124/source/slide_numbers.py            # numbers used on the slides
@@ -93,7 +93,7 @@ exactly, apart from the recorded hash of the smaller `recon01_results.zip`.
 | `configs/` | Small training configs for smoke tests and pilots |
 | `docs/research_assets/` | Analysis scripts for Final01–03 and analytic figures |
 | `final_presentation/source/` | Builder for the final slide deck, plus the numbers it uses (`final_numbers.json`) |
-| `meeting_1124/source/` | Builder for the 24 November results slides; `slide_numbers.json` is also read by the final deck |
+| `meeting_1124/source/` | Numbers for the 24 November results slides (`slide_numbers.py`), also read by the final deck |
 | `FINAL0?_UPDATE_MANIFEST.json` | File hashes each final campaign checks before it starts |
 
 ### Which code produced which experiment in the final talk
@@ -107,7 +107,7 @@ exactly, apart from the recorded hash of the smaller `recon01_results.zip`.
 | 5 | Velocity-field error vs PSNR (RQ3) | `final02` loss jobs | validation |
 
 ¹ The 256 px row of Experiment 4 and the backup slide come from a separately trained 256 px model. Its scripts
-and results are in `EQ2445_2026-11-29_naicheng_results.zip` in the release, not in this repository's code.
+and results are in `d5_256px_results.zip` in the release, not in this repository's code.
 
 ## Running it
 
@@ -161,7 +161,8 @@ Notes:
   not in this repository.
 - The cluster versions of `FINAL0?_UPDATE_MANIFEST.json` also listed our internal planning notes, which are not
   published. Those entries were removed here; every code file listed still has the hash that ran on the cluster.
-- The console messages in `recon01/run.py` were translated to English after the run. The run used
+- After the run, the console messages in `recon01/run.py` were translated to English and one docstring in
+  `recon01/jobs.py` was reworded. The run used
   implementation hash `bcecdf4134952a1feddd0d7050663018b800856af28369079b80a48004011a02`, so a run folder made
   with the original code will be recomputed, not skipped, by this version.
 

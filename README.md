@@ -54,27 +54,29 @@ The result archives are attached to the release
 | `final02_results.zip` | Final02: training logs and validation grids of the final models | validation |
 | `final03_results.zip` | Final03: the one-time test evaluation | test |
 | `recon01_results.zip` | Perfect-reconstruction experiment | validation |
-| `SHA256SUMS` | Checksums of the four archives | |
+| `EQ2445_2026-11-29_naicheng_results.zip` | Naicheng's 256 px Method 1 models and D5 code experiments (64/256 px), with their scripts and notes | validation |
+| `SHA256SUMS` | Checksums of the archives | |
 
 They hold the numbers only: per-image metrics (`per_image.csv`), summaries, configs, data manifests,
 training logs and console logs. The example images (PNG) and the FM code arrays (NPZ) were removed because
-they show Imagenette photos; `bundle_manifest.json` still lists them.
+they show Imagenette photos; `bundle_manifest.json` still lists them. The same applies to the 256 px / D5
+package, whose README describes its contents.
 
 To run the analysis scripts, put the archives in `server_files/` at the repository root:
 
 ```bash
 mkdir -p server_files && cd server_files
-# download the four zips and SHA256SUMS from the release into this folder, then:
+# download the zips and SHA256SUMS from the release into this folder, then:
 sha256sum -c SHA256SUMS
 for s in final01 final02 final03; do unzip -q ${s}_results.zip -d ${s}_results; done
-cd ..   # recon01_results.zip is read as a zip file; leave it as it is
+cd ..   # recon01_results.zip and the naicheng_results.zip are read as zip files; leave them as they are
 python docs/research_assets/final03/test_table.py      # test table
 python docs/research_assets/final03/contrasts.py       # pre-registered contrasts
 python meeting_1124/source/slide_numbers.py            # numbers used on the slides
 ```
 
-`final_presentation/source/final_numbers.py` also reads the results of the separately trained 256 px model,
-which are not published here.
+With all five archives in place, `final_presentation/source/final_numbers.py` reproduces `final_numbers.json`
+exactly, apart from the recorded hash of the smaller `recon01_results.zip`.
 
 ## Repository layout
 
@@ -104,8 +106,8 @@ which are not published here.
 | 4 | FM code image at low precision | `recon01` (128 px)¹ | validation |
 | 5 | Velocity-field error vs PSNR (RQ3) | `final02` loss jobs | validation |
 
-¹ The 256 px row of Experiment 4 and the backup slide come from a separately trained model whose code is
-not part of this repository.
+¹ The 256 px row of Experiment 4 and the backup slide come from a separately trained 256 px model. Its scripts
+and results are in `EQ2445_2026-11-29_naicheng_results.zip` in the release, not in this repository's code.
 
 ## Running it
 

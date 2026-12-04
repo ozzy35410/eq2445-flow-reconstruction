@@ -120,7 +120,7 @@ r = res('eval_m1_256px_s2445_ema', VAL)
 out['res256'] = dict(gaps=res256, direct128=mean_seeds('m3', 'direct', 0.2, 'psnr')[0],
                      direct256=res('test_m3_256px_s2445', TEST)[('direct', 0.2)]['psnr'],
                      team_e8=dict(s02=r[('e8_mean1', 0.2)]['psnr'], s04=r[('e8_mean1', 0.4)]['psnr']),
-                     naicheng_e8=dict(s02=30.86, s04=27.22),   # from Naicheng's slide 8 (1124 meeting slides V4)
+                     m1_256_separate_e8=dict(s02=30.86, s04=27.22),   # separately trained 256 px model, slide 8 of the 1124 meeting slides V4
                      input_s02=r[('e8_mean1', 0.2)]['input_psnr'])
 
 # Slide: status

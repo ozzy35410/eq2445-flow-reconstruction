@@ -34,8 +34,9 @@ loop, evaluation and experiment controllers are our own code.
 - **RQ2 · Input noise:** the gain over `y` grows from 6.1 to 12.4 dB (σ = 0.05 → 0.4), but the output gets less accurate.
 - **RQ3 · Velocity field:** a lower CFM loss goes with a higher PSNR (rank correlation −0.99 over 21 weight settings
   from 5 trainings).
-- **Euler steps:** more steps mainly add spread between draws; the error of their mean hardly changes. One 32-step sample
-  has about twice the MSE of Direct U-Net, the factor expected for a single draw from the posterior.
+- **Euler steps:** more steps mainly add spread between draws; the error of their mean hardly changes. One 32-step
+  sample has 1.8 to 1.9 times the MSE of Direct U-Net, and an accurate solver 2.0 times, the factor expected for a single
+  draw from the posterior (validation set).
 - **Round trip (image → FM code → image):** with 128 midpoint steps each way, 72 of 100 images come back identical in
   8 bits, with a mean MSE of 6.6×10⁻⁷. With Euler it is 1.4×10⁻². The coarser of the two sides sets the error.
 - **Quantised codes:** at 6 bits per value the flow code reconstructs better than the residual `x − y` or the image

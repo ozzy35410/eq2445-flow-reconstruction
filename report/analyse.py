@@ -2,7 +2,7 @@
 
     python report/analyse.py
 
-Reads server_files/ (see "Results" in the main README) and writes report/numbers/. Needs Python 3.8+ and NumPy.
+Reads server_files/ (see "Result archives" in docs/DETAILS.md) and writes report/numbers/. Needs Python 3.8+ and NumPy.
 It also checks the archives: split sizes, file hashes, per-image means against the stored summaries.
 """
 import csv

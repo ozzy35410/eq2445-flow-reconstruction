@@ -7,7 +7,7 @@
 | `numbers/` | The CSV and JSON files written by `analyse.py` and used in the report |
 
 ```bash
-python report/analyse.py      # about 15 seconds, needs the archives in server_files/ (see the main README)
+python report/analyse.py      # about 15 seconds, needs the archives in server_files/ (see [docs/DETAILS.md](../docs/DETAILS.md#result-archives))
 python report/figures.py      # needs only numbers/ and `pip install reportlab`
 ```
 

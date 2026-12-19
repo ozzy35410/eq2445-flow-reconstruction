@@ -1,0 +1,14 @@
+# Versions recorded on the KTH cluster for the final runs (Python 3.11.9, CUDA 12.8, H100 MIG 1g.20gb).
+#   python -m pip install -r requirements-cluster.txt
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0
+torchvision==0.25.0
+flow_matching==1.0.10
+torchdiffeq==0.2.5
+numpy==1.26.4
+scipy==1.14.0
+Pillow==10.3.0
+dists-pytorch==0.1
+lpips==0.1.4
+matplotlib==3.8.4
+packaging==24.1

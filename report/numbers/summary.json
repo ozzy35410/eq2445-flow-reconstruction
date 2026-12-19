@@ -1,0 +1,105 @@
+{
+  "audit": {
+    "hashes": {
+      "docs/FINAL03_TEST_PROTOCOL.md": "8d7fc01382c25d9f6d9adb5c55a0e188ea368b10a87c535c1251729f4c2a9472",
+      "server_files/final01_results/final01/datasets/full/manifest.json": "cdf0ca1e931d7b59726bd3555ca8eff428eeb4c8a5d585c8cdbb2f964bec01e5",
+      "server_files/final02_results/final02/plan.json": "40d955d407c550656f8d02c840e65675f7d52e90d99faed402adb7272d64d4d4",
+      "server_files/final03_results/final03/plan.json": "46f2f98d2a98b1d956e666d1b5004a9b65b1d046abe957eef2d30e893cd694d4",
+      "server_files/final03_results/final03/status.json": "7e32e558f29f4843637df52e9e0ed59bebda9e80e677c81059b00a7cfe049f36",
+      "server_files/recon01_results.zip": "7796acd2e686877a3511ef8d058c63e108241161671180a417d7fb529ef26015",
+      "server_files/d5_256px_results.zip": "239b54c21593dff36d8eaa41457d331cf239ad504337a616b3cc5a79aa30d97b",
+      "server_files/pilots64_results.zip": "5933d52386ed85df51a9476892a72fcd952339884e307b0af578ad93d0f3425e"
+    },
+    "counts": {
+      "train": 12994,
+      "val": 200,
+      "test": 200
+    },
+    "source_folders": {
+      "('train', 'train')": 9069,
+      "('val', 'train')": 200,
+      "('test', 'train')": 200,
+      "('train', 'val')": 3925
+    },
+    "job_hours": {
+      "final02": 41.101935887552486,
+      "final03": 7.611286756833821
+    },
+    "test_rows": 167600,
+    "test_jobs": 13,
+    "recon_jobs": 17,
+    "recon_hours": 6.524762939614399,
+    "secondary_files": 173
+  },
+  "training": {
+    "total_hours": 26.216206261793655,
+    "epochs": 73.88025242419579,
+    "128": {
+      "hours": [
+        1.1210744257670981,
+        1.1355739134547507
+      ],
+      "peak_GB": [
+        1.41607936,
+        1.420273664
+      ],
+      "parameters": [
+        7540675,
+        7540675
+      ],
+      "seconds_per_update": [
+        0.13440678734332323,
+        0.13627251505386084
+      ]
+    },
+    "256": {
+      "hours": [
+        4.3799177743724105,
+        4.392258936702921
+      ],
+      "peak_GB": [
+        2.73677824,
+        2.74857472
+      ],
+      "parameters": [
+        11805123,
+        11805123
+      ],
+      "seconds_per_update": [
+        0.5254170754924417,
+        0.5267706920858473
+      ]
+    }
+  },
+  "pilots": {
+    "('baseline', 'e8', 0.0)": 32.76243942965123,
+    "('baseline', 'e8', 0.2)": 27.212087692653938,
+    "('zero_mixture', 'e8', 0.0)": 39.39109231738349,
+    "('zero_mixture', 'e8', 0.2)": 27.135136699825626,
+    "('observed_jitter01', 'e1_mean1', 0.2)": 28.53995072396697,
+    "('observed_jitter01', 'e8_mean1', 0.2)": 26.66795805778264
+  },
+  "field_fit": {
+    "n": 21,
+    "spearman": -0.9909090909090909,
+    "spearman_one": -0.9194805194805193,
+    "slope": -68.18203754427985,
+    "intercept": 33.806962998434265,
+    "R2": 0.9873363830398626,
+    "b32_s2445": -1.0,
+    "d2k_s2445": -1.0,
+    "s2445": -1.0
+  },
+  "code": {
+    "code_std": 0.9920539521079824,
+    "code_mean": 0.0008603095783670899,
+    "code_kurtosis": 3.465594104622029,
+    "code_lag1": 0.003408720394931261
+  },
+  "control64": {
+    "random_z_mse": 0.011148473361538654,
+    "FM_r_Q4_mse": 0.0009719155584624845,
+    "FM_r_Q8_mse": 1.8896893016176678e-06,
+    "wins": 200
+  }
+}

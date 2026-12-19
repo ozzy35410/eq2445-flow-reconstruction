@@ -35,3 +35,6 @@ configs/*.local.json
 !.env.example
 *.pem
 *.key
+
+# Generated figures of report/figures.py
+report/figures/
